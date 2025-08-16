@@ -1,10 +1,10 @@
 // src/pages/DashboardPage.tsx
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import {Link, useNavigate } from 'react-router-dom';
 import { DataTable } from '../components/ui/DataTable';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { DashboardLayout } from '../components/layouts/DashboardLayout';
-import { Typography, Box } from '@mui/material';
+import { Typography, Box, Button } from '@mui/material';
 import { useAppointments } from '../hooks/useAppointment.ts';
 
 export const DashboardPage = () => {
@@ -36,6 +36,20 @@ export const DashboardPage = () => {
 
     return (
         <DashboardLayout>
+            <Button
+                component={Link}
+                to="/appointments/new"
+                variant="contained"
+                color="primary"
+                sx={{
+                    '&:hover': {
+                        backgroundColor: 'primary.main', // Keep same background
+                        color: 'white', // Ensure text stays readable
+                    }
+                }}
+            >
+                Create New Appointment
+            </Button>
             <DataTable data={data || []} onRowClick={handleRowClick} />
             <Typography variant="caption" color="text.secondary" sx={{ mt: 2 }}>
                 Last updated: {lastUpdated || new Date().toLocaleTimeString()}
