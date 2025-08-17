@@ -6,6 +6,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import { DashboardPage } from './pages/DashboardPage';
 import { AppointmentDetailPage } from './pages/AppointmentDetailPage';
 import {CreateAppointmentPage} from "./pages/CreateAppointmentPage.tsx";
+import { AllWarehousesPage } from './pages/AllWarehousesPage';
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ function App() {
                         <Route path="/" element={<DashboardPage />} />
                         <Route path="/appointment/:id" element={<AppointmentDetailPage />} />
                         <Route path="/appointments/new" element={<CreateAppointmentPage />} />
+                        <Route path="/all-warehouses" element={<AllWarehousesPage />} />
                     </Routes>
                 </Router>
             </QueryClientProvider>
