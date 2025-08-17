@@ -7,15 +7,30 @@ import { DashboardLayout } from '../components/layouts/DashboardLayout';
 import { Typography, Box, Button, Paper, Grid } from '@mui/material';
 import { useAppointments } from '../hooks/useAppointment';
 import { useTrucksOnSite } from '../hooks/useTrucksOnSite';
+import { useWarehouses } from '../hooks/useWarehouses';
+import type { AppointmentStatus } from '../types/appointmentStatus';
 
 export const DashboardPage = () => {
     const navigate = useNavigate();
     const { data: appointments, isLoading: appointmentsLoading, error } = useAppointments();
     const { data: trucksData, isLoading: trucksLoading } = useTrucksOnSite();
     const [lastUpdated, setLastUpdated] = useState<string>('');
+    const { data: warehousesData = [], isLoading: warehousesLoading } = useWarehouses();
+    const [selectedAppointment, setSelectedAppointment] = useState<AppointmentStatus | null>(null);
 
     const handleRowClick = (id: string) => {
-        navigate(`/appointment/${id}`);
+        if (id === '') {
+            // Empty ID means close the panel
+            setSelectedAppointment(null);
+            return;
+        }
+
+        if (appointments) {
+            const found = appointments.find(a => a.app.appointmentId.id === id);
+            if (found) {
+                setSelectedAppointment(found);
+            }
+        }
     };
 
     useEffect(() => {
@@ -26,7 +41,8 @@ export const DashboardPage = () => {
         return () => clearInterval(interval);
     }, []);
 
-    if (appointmentsLoading || trucksLoading) return <LoadingSpinner />;
+    if (appointmentsLoading || trucksLoading || warehousesLoading) return <LoadingSpinner />;
+
     if (error)
         return (
             <DashboardLayout>
@@ -54,7 +70,6 @@ export const DashboardPage = () => {
             >
                 Create New Appointment
             </Button>
-
             {/* Stats Cards */}
             <Grid container spacing={3} sx={{ mb: 4 }}>
                 <Grid>
@@ -70,10 +85,12 @@ export const DashboardPage = () => {
                     </Paper>
                 </Grid>
             </Grid>
-
             {/* Appointments Table */}
-            <DataTable data={appointments || []} onRowClick={handleRowClick} />
-
+            <DataTable
+                data={appointments || []}
+                onRowClick={handleRowClick}
+                selectedAppointment={selectedAppointment}
+            />
             {/* Last Updated */}
             <Typography variant="caption" color="text.secondary" sx={{ mt: 2 }}>
                 Last updated: {lastUpdated || new Date().toLocaleTimeString()}
