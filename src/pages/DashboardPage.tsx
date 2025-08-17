@@ -45,7 +45,8 @@ export const DashboardPage = () => {
                     '&:hover': {
                         backgroundColor: 'primary.main', // Keep same background
                         color: 'white', // Ensure text stays readable
-                    }
+                    },
+                    mb: 2,
                 }}
             >
                 Create New Appointment
