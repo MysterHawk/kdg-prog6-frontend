@@ -84,6 +84,24 @@ export const DashboardPage = () => {
                         <Typography variant="body2">Trucks On Site</Typography>
                     </Paper>
                 </Grid>
+                <Grid>
+                    <Paper
+                        sx={{
+                            p: 3,
+                            textAlign: 'center',
+                            bgcolor: 'success.light',
+                            color: 'white',
+                            cursor: 'pointer',
+                            '&:hover': {
+                                bgcolor: 'success.dark',
+                            },
+                        }}
+                        onClick={() => navigate('/all-warehouses')}
+                    >
+                        <Typography variant="h5">{warehousesData?.length ?? 0}</Typography>
+                        <Typography variant="body2">Warehouses</Typography>
+                    </Paper>
+                </Grid>
             </Grid>
             {/* Appointments Table */}
             <DataTable
