@@ -1,15 +1,17 @@
 // src/pages/DashboardPage.tsx
 import { useEffect, useState } from 'react';
-import {Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { DataTable } from '../components/ui/DataTable';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { DashboardLayout } from '../components/layouts/DashboardLayout';
-import { Typography, Box, Button } from '@mui/material';
-import { useAppointments } from '../hooks/useAppointment.ts';
+import { Typography, Box, Button, Paper, Grid } from '@mui/material';
+import { useAppointments } from '../hooks/useAppointment';
+import { useTrucksOnSite } from '../hooks/useTrucksOnSite';
 
 export const DashboardPage = () => {
     const navigate = useNavigate();
-    const { data, isLoading, error } = useAppointments();
+    const { data: appointments, isLoading: appointmentsLoading, error } = useAppointments();
+    const { data: trucksData, isLoading: trucksLoading } = useTrucksOnSite();
     const [lastUpdated, setLastUpdated] = useState<string>('');
 
     const handleRowClick = (id: string) => {
@@ -24,7 +26,7 @@ export const DashboardPage = () => {
         return () => clearInterval(interval);
     }, []);
 
-    if (isLoading) return <LoadingSpinner />;
+    if (appointmentsLoading || trucksLoading) return <LoadingSpinner />;
     if (error)
         return (
             <DashboardLayout>
@@ -36,6 +38,7 @@ export const DashboardPage = () => {
 
     return (
         <DashboardLayout>
+            {/* Header Button */}
             <Button
                 component={Link}
                 to="/appointments/new"
@@ -43,15 +46,35 @@ export const DashboardPage = () => {
                 color="primary"
                 sx={{
                     '&:hover': {
-                        backgroundColor: 'primary.main', // Keep same background
-                        color: 'white', // Ensure text stays readable
+                        backgroundColor: 'primary.main',
+                        color: 'white',
                     },
-                    mb: 2,
+                    mb: 3,
                 }}
             >
                 Create New Appointment
             </Button>
-            <DataTable data={data || []} onRowClick={handleRowClick} />
+
+            {/* Stats Cards */}
+            <Grid container spacing={3} sx={{ mb: 4 }}>
+                <Grid>
+                    <Paper sx={{ p: 3, textAlign: 'center', bgcolor: 'secondary.light', color: 'white' }}>
+                        <Typography variant="h5">{appointments?.length ?? 0}</Typography>
+                        <Typography variant="body2">Total Appointments</Typography>
+                    </Paper>
+                </Grid>
+                <Grid>
+                    <Paper sx={{ p: 3, textAlign: 'center', bgcolor: 'primary.light', color: 'white' }}>
+                        <Typography variant="h5">{trucksData?.numberOfTrucks ?? '—'}</Typography>
+                        <Typography variant="body2">Trucks On Site</Typography>
+                    </Paper>
+                </Grid>
+            </Grid>
+
+            {/* Appointments Table */}
+            <DataTable data={appointments || []} onRowClick={handleRowClick} />
+
+            {/* Last Updated */}
             <Typography variant="caption" color="text.secondary" sx={{ mt: 2 }}>
                 Last updated: {lastUpdated || new Date().toLocaleTimeString()}
             </Typography>
