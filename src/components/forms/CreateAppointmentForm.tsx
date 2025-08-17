@@ -116,10 +116,6 @@ export const CreateAppointmentForm = () => {
                             rawMaterial: RawMaterial.GYPSUM,
                             timeOfArrival: '',
                         });
-                        // Redirect to home page after showing notification
-                        setTimeout(() => {
-                            window.location.href = '/';
-                        }, 1500); // Wait 1.5 seconds to show the notification
                     },
                     onError: (error: any) => {
                         setSnackbarMessage(error.message || 'Failed to create appointment.');
