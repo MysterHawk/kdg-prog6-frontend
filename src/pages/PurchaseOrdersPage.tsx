@@ -1,5 +1,5 @@
 // src/pages/PurchaseOrdersPage.tsx
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import {
     Box,
     Typography,
@@ -21,6 +21,14 @@ import type { PurchaseOrderStatus } from '../types/PurchaseOrderStatus';
 export const PurchaseOrdersPage = () => {
     const { data: purchaseOrders = [], isLoading } = usePurchaseOrders();
     const [selectedPO, setSelectedPO] = useState<PurchaseOrderStatus | null>(null);
+    const [lastUpdated, setLastUpdated] = useState<string>('');
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setLastUpdated(new Date().toISOString());
+        }, 10000);
+        return () => clearInterval(interval);
+    }, []);
 
     const handleRowClick = (po: PurchaseOrderStatus) => {
         setSelectedPO(po);
@@ -199,6 +207,10 @@ export const PurchaseOrdersPage = () => {
                     </Box>
                 )}
             </Box>
+            {/* Last Updated */}
+            <Typography variant="caption" color="text.secondary" sx={{ mt: 2 }}>
+                Last updated: {lastUpdated || new Date().toLocaleTimeString()}
+            </Typography>
         </DashboardLayout>
     );
 };

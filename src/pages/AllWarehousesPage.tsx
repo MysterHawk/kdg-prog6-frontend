@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import {
     Box,
     Typography,
@@ -26,6 +26,14 @@ const activityTypeColors: Record<string, { bg: string; color: string }> = {
 export const AllWarehousesPage = () => {
     const { data: warehouses = [], isLoading } = useWarehouses();
     const [selectedWarehouse, setSelectedWarehouse] = useState<Warehouse | null>(null);
+    const [lastUpdated, setLastUpdated] = useState<string>('');
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setLastUpdated(new Date().toISOString());
+        }, 10000); // Update every 10 seconds
+        return () => clearInterval(interval);
+    }, []);
 
     const handleRowClick = (warehouse: Warehouse) => {
         setSelectedWarehouse(warehouse);
@@ -151,6 +159,10 @@ export const AllWarehousesPage = () => {
                     </Box>
                 )}
             </Box>
+            {/* Last Updated */}
+            <Typography variant="caption" color="text.secondary" sx={{ mt: 2 }}>
+                Last updated: {lastUpdated || new Date().toLocaleTimeString()}
+            </Typography>
         </DashboardLayout>
     );
 };
