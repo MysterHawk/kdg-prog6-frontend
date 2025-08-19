@@ -18,6 +18,7 @@ import { formatDate, formatDuration, formatTime } from '../../utils/formatTime';
 import { StatusBadge } from './StatusBadge';
 import type { AppointmentStatus } from '../../types/appointmentStatus.ts';
 import { Close as CloseIcon } from '@mui/icons-material';
+import {Link} from "react-router-dom";
 
 interface DataTableProps {
     data: AppointmentStatus[];
@@ -133,7 +134,10 @@ export const DataTable = ({ data, onRowClick, selectedAppointment }: DataTablePr
                             </IconButton>
                         </Box>
                         <Typography variant="subtitle1" gutterBottom>
-                            ID: {selectedAppointment.app.appointmentId.id}
+                            ID:{" "}
+                            <Link to={`/appointment/${selectedAppointment.app.appointmentId.id}`}>
+                                {selectedAppointment.app.appointmentId.id}
+                            </Link>
                         </Typography>
                         <Typography variant="body2" color="text.secondary" gutterBottom>
                             License Plate: {selectedAppointment.app.licensePlate.licensePlate}

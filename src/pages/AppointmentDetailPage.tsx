@@ -34,9 +34,6 @@ export const AppointmentDetailPage = () => {
     return (
         <Layout title="Appointment Details">
             <Paper sx={{p: 3, mb: 3}}>
-                <Typography variant="h5" gutterBottom>
-                    Appointment Details
-                </Typography>
                 <Box sx={{mt: 2}}>
                     <Typography><strong>ID:</strong> {app.appointmentId.id}</Typography>
                     <Typography><strong>License Plate:</strong> {app.licensePlate.licensePlate}</Typography>
