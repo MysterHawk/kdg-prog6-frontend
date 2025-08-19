@@ -135,7 +135,7 @@ export const CreateAppointmentForm = () => {
                     Seller Information
                 </Typography>
                 <Grid container spacing={2} sx={{ mb: 3 }}>
-                    <Grid item xs={8}>
+                    <Grid>
                         <TextField
                             fullWidth
                             label="Seller ID"
@@ -147,7 +147,7 @@ export const CreateAppointmentForm = () => {
                             InputProps={{ readOnly: true }}
                         />
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid>
                         <Button
                             variant="contained"
                             onClick={generateSellerId}
@@ -165,7 +165,7 @@ export const CreateAppointmentForm = () => {
                     Truck Details
                 </Typography>
                 <Grid container spacing={2} sx={{ mb: 3 }}>
-                    <Grid item xs={6}>
+                    <Grid>
                         <TextField
                             fullWidth
                             label="License Plate"
@@ -177,7 +177,7 @@ export const CreateAppointmentForm = () => {
                             placeholder="e.g. ABC124"
                         />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid>
                         <FormControl fullWidth error={!!errors.rawMaterial}>
                             <InputLabel>Raw Material</InputLabel>
                             <Select
@@ -201,7 +201,7 @@ export const CreateAppointmentForm = () => {
                     Arrival Schedule
                 </Typography>
                 <Grid container spacing={2} sx={{ mb: 3 }}>
-                    <Grid item xs={8}>
+                    <Grid>
                         <TextField
                             fullWidth
                             label="Time of Arrival"
@@ -217,7 +217,7 @@ export const CreateAppointmentForm = () => {
                             }}
                         />
                     </Grid>
-                    <Grid item xs={4}>
+                    <Grid>
                         <Button
                             variant="contained"
                             color="secondary"
@@ -233,7 +233,7 @@ export const CreateAppointmentForm = () => {
 
                 {/* Actions */}
                 <Grid container spacing={2}>
-                    <Grid item xs={6}>
+                    <Grid>
                         <Button
                             type="submit"
                             variant="contained"
@@ -246,7 +246,7 @@ export const CreateAppointmentForm = () => {
                             {isPending ? 'Creating...' : 'Create Appointment'}
                         </Button>
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid>
                         <Button
                             variant="outlined"
                             onClick={goBack}
