@@ -7,6 +7,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { AppointmentDetailPage } from './pages/AppointmentDetailPage';
 import {CreateAppointmentPage} from "./pages/CreateAppointmentPage.tsx";
 import { AllWarehousesPage } from './pages/AllWarehousesPage';
+import { PurchaseOrdersPage } from './pages/PurchaseOrdersPage';
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ function App() {
                         <Route path="/appointment/:id" element={<AppointmentDetailPage />} />
                         <Route path="/appointments/new" element={<CreateAppointmentPage />} />
                         <Route path="/all-warehouses" element={<AllWarehousesPage />} />
+                        <Route path="/purchase-orders" element={<PurchaseOrdersPage />} />
                     </Routes>
                 </Router>
             </QueryClientProvider>

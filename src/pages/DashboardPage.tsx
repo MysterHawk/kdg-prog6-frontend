@@ -4,11 +4,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { DataTable } from '../components/ui/DataTable';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { DashboardLayout } from '../components/layouts/DashboardLayout';
-import { Typography, Box, Button, Paper, Grid } from '@mui/material';
+import {Typography, Box, Button, Paper, Grid, CircularProgress} from '@mui/material';
 import { useAppointments } from '../hooks/useAppointment';
 import { useTrucksOnSite } from '../hooks/useTrucksOnSite';
 import { useWarehouses } from '../hooks/useWarehouses';
 import type { AppointmentStatus } from '../types/appointmentStatus';
+import {usePurchaseOrders} from "../hooks/usePurchaseOrders.ts";
 
 export const DashboardPage = () => {
     const navigate = useNavigate();
@@ -17,6 +18,7 @@ export const DashboardPage = () => {
     const [lastUpdated, setLastUpdated] = useState<string>('');
     const { data: warehousesData = [], isLoading: warehousesLoading } = useWarehouses();
     const [selectedAppointment, setSelectedAppointment] = useState<AppointmentStatus | null>(null);
+    const { data: purchaseOrders = [], isLoading: poLoading } = usePurchaseOrders();
 
     const handleRowClick = (id: string) => {
         if (id === '') {
@@ -41,7 +43,7 @@ export const DashboardPage = () => {
         return () => clearInterval(interval);
     }, []);
 
-    if (appointmentsLoading || trucksLoading || warehousesLoading) return <LoadingSpinner />;
+    if (appointmentsLoading || trucksLoading || warehousesLoading || poLoading) return <LoadingSpinner />;
 
     if (error)
         return (
@@ -100,6 +102,24 @@ export const DashboardPage = () => {
                     >
                         <Typography variant="h5">{warehousesData?.length ?? 0}</Typography>
                         <Typography variant="body2">Warehouses</Typography>
+                    </Paper>
+                </Grid>
+                <Grid>
+                    <Paper
+                        sx={{
+                            p: 3,
+                            textAlign: 'center',
+                            bgcolor: 'info.light',
+                            color: 'white',
+                            cursor: 'pointer',
+                            '&:hover': { bgcolor: 'info.dark' },
+                        }}
+                        onClick={() => navigate('/purchase-orders')}
+                    >
+                        <Typography variant="h5">
+                            {poLoading ? <CircularProgress size={24} color="inherit" /> : purchaseOrders.length}
+                        </Typography>
+                        <Typography variant="body2">Purchase Orders</Typography>
                     </Paper>
                 </Grid>
             </Grid>
