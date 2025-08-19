@@ -1,3 +1,4 @@
+// src/components/ui/WarehouseDataTable.tsx
 import {
     Table,
     TableBody,
@@ -17,14 +18,12 @@ import { formatDate, formatTime } from '../../utils/formatTime';
 export interface WarehouseDataTableProps {
     data: Warehouse[];
     onRowClick: (warehouse: Warehouse) => void;
-    // This is the new property you need to add
-    selectedWarehouse?: Warehouse | null;
+    selectedWarehouse?: Warehouse | null; // ✅ Now properly included
 }
-
 
 const MAX_CAPACITY = 500000; // Maximum warehouse capacity in kg
 
-export const WarehouseDataTable = ({ data, onRowClick }: WarehouseDataTableProps) => {
+export const WarehouseDataTable = ({ data, onRowClick, selectedWarehouse }: WarehouseDataTableProps) => {
     if (!data.length) {
         return (
             <Typography color="text.secondary" align="center" sx={{ py: 4 }}>
@@ -32,7 +31,6 @@ export const WarehouseDataTable = ({ data, onRowClick }: WarehouseDataTableProps
             </Typography>
         );
     }
-
     return (
         <TableContainer
             component={Paper}
@@ -60,13 +58,16 @@ export const WarehouseDataTable = ({ data, onRowClick }: WarehouseDataTableProps
                         const percentage = Math.min((warehouse.currentCapacity / MAX_CAPACITY) * 100, 100);
                         const isCritical = warehouse.currentCapacity / MAX_CAPACITY > 0.9;
                         const isHigh = warehouse.currentCapacity / MAX_CAPACITY > 0.7;
-
                         return (
                             <TableRow
                                 key={warehouse.warehouseNumber}
                                 onClick={() => onRowClick(warehouse)}
                                 sx={{
                                     cursor: 'pointer',
+                                    backgroundColor:
+                                        selectedWarehouse?.warehouseNumber === warehouse.warehouseNumber
+                                            ? 'action.selected'
+                                            : 'inherit',
                                     '&:hover': { backgroundColor: 'action.hover' },
                                 }}
                             >
